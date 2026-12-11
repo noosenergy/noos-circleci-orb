@@ -72,7 +72,8 @@ jobs:
           token: ${{ secrets.PR_TOKEN }}
 
       - name: Install uv
-        uses: astral-sh/setup-uv@main
+        # Pinning to a specific sha1 to prevent attacks on a generic tag
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           # Targets set python-downloads = "manual": install Python explicitly, do not rely on the runner.
           python-version: "3.12"
@@ -92,7 +93,8 @@ jobs:
           uv lock --upgrade-package "$PY_PACKAGE"
 
       - name: Open or update rolling PR
-        uses: peter-evans/create-pull-request@v8
+        # Pinning to a specific sha1 to prevent attacks on a generic tag
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           token: ${{ secrets.PR_TOKEN }}
           base: ${{ inputs.base }}
